@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeechText Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="logo">Speech<span>Text</span></h2>
+
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+            <a href="#upload">Upload Audio</a>
+            <a href="#history">Transcription History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Speech-to-Text Application</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Speech recognition and transcription workspace</p>
+            </div>
+
+            <div class="user-profile">
+                Speech User
+            </div>
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2>Welcome to SpeechText</h2>
+            <p>
+                Convert your audio recordings into text with
+                multilingual speech recognition.
+            </p>
+        </section>
+
+
+        <!-- Upload Audio -->
+        <section class="recording-card" id="upload">
+
+            <h2>Upload Audio</h2>
+
+            <p>Select an audio file to convert speech into text.</p>
+
+            <div class="recording-icon">♫</div>
+
+            <div class="upload-section">
+
+                <input
+                    type="file"
+                    id="audioUpload"
+                    accept=".wav,.mp3,.m4a,.webm,.ogg,.mp4,.mpeg,audio/*"
+                >
+
+                <button id="uploadBtn">
+                    Upload Audio
+                </button>
+
+            </div>
+
+            <p id="recordingStatus">Ready to upload audio.</p>
+
+        </section>
+
+
+        <!-- Transcription Output -->
+        <section class="transcription-card">
+
+            <h2>Transcription Output</h2>
+
+            <div id="transcriptionOutput">
+                Your converted text will appear here.
+            </div>
+
+            <div class="recording-controls">
+
+                <button id="saveBtn" disabled>
+                    Save Transcription
+                </button>
+
+                <button id="clearBtn">
+                    Clear
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- History -->
+        <section class="history-card" id="history">
+
+            <h2>Transcription History</h2>
+
+            <div id="historyList">
+                Loading history...
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
