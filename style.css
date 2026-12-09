@@ -1,131 +1,461 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpeechText Dashboard</title>
+/* ==============================
+   GLOBAL SETTINGS
+============================== */
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<body>
+html {
+    scroll-behavior: smooth;
+}
 
-<div class="app-container">
+body {
+    background: #100d18;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+button,
+input {
+    font: inherit;
+}
 
-        <h2 class="logo">Speech<span>Text</span></h2>
+button {
+    cursor: pointer;
+    transition: 0.25s ease;
+}
 
-        <nav>
-            <a href="/" class="active">Dashboard</a>
-            <a href="#upload">Upload Audio</a>
-            <a href="#history">Transcription History</a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <p>Speech-to-Text Application</p>
-        </div>
-
-    </aside>
-
-
-    <!-- Main Content -->
-    <main class="main-content">
-
-        <!-- Header -->
-        <header class="topbar">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Speech recognition and transcription workspace</p>
-            </div>
-
-            <div class="user-profile">
-                Speech User
-            </div>
-        </header>
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
 
-        <!-- Welcome Section -->
-        <section class="welcome-section">
-            <h2>Welcome to SpeechText</h2>
-            <p>
-                Convert your audio recordings into text with
-                multilingual speech recognition.
-            </p>
-        </section>
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
 
 
-        <!-- Upload Audio -->
-        <section class="recording-card" id="upload">
+/* ==============================
+   SIDEBAR
+============================== */
 
-            <h2>Upload Audio</h2>
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #08070d;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #292037;
+}
 
-            <p>Select an audio file to convert speech into text.</p>
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 48px;
+    letter-spacing: -0.8px;
+}
 
-            <div class="recording-icon">♫</div>
+.logo span {
+    color: #a78bfa;
+}
 
-            <div class="upload-section">
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-                <input
-                    type="file"
-                    id="audioUpload"
-                    accept=".wav,.mp3,.m4a,.webm,.ogg,.mp4,.mpeg,audio/*"
-                >
+.sidebar nav a {
+    text-decoration: none;
+    color: #aaa1bb;
+    padding: 14px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
 
-                <button id="uploadBtn">
-                    Upload Audio
-                </button>
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #6d28d9;
+    color: white;
+}
 
-            </div>
-
-            <p id="recordingStatus">Ready to upload audio.</p>
-
-        </section>
-
-
-        <!-- Transcription Output -->
-        <section class="transcription-card">
-
-            <h2>Transcription Output</h2>
-
-            <div id="transcriptionOutput">
-                Your converted text will appear here.
-            </div>
-
-            <div class="recording-controls">
-
-                <button id="saveBtn" disabled>
-                    Save Transcription
-                </button>
-
-                <button id="clearBtn">
-                    Clear
-                </button>
-
-            </div>
-
-        </section>
+.sidebar-bottom {
+    margin-top: auto;
+    color: #81798f;
+    font-size: 12px;
+    border-top: 1px solid #292037;
+    padding-top: 20px;
+}
 
 
-        <!-- History -->
-        <section class="history-card" id="history">
+/* ==============================
+   MAIN CONTENT
+============================== */
 
-            <h2>Transcription History</h2>
+.main-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 38px 45px;
+    background: #100d18;
+}
 
-            <div id="historyList">
-                Loading history...
-            </div>
 
-        </section>
+/* ==============================
+   HEADER
+============================== */
 
-    </main>
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    gap: 20px;
+}
 
-</div>
+.topbar h1 {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
 
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+.topbar p {
+    color: #aaa1bb;
+    font-size: 14px;
+    margin-top: 7px;
+}
 
-</body>
-</html>
+.user-profile {
+    background: #2e2045;
+    color: #c4b5fd;
+    padding: 11px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   WELCOME SECTION
+============================== */
+
+.welcome-section {
+    background: linear-gradient(
+        120deg,
+        #4c1d95,
+        #6d28d9,
+        #7c3aed
+    );
+
+    padding: 34px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 35px rgba(109, 40, 217, 0.15);
+}
+
+.welcome-section h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #ede9fe;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   CARDS
+============================== */
+
+.recording-card,
+.transcription-card,
+.history-card {
+    background: #1b1625;
+    border: 1px solid #35264a;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 26px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.recording-card h2,
+.transcription-card h2,
+.history-card h2 {
+    font-size: 19px;
+    font-weight: 650;
+    margin-bottom: 12px;
+}
+
+.recording-card > p {
+    color: #aaa1bb;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   UPLOAD SECTION
+============================== */
+
+.upload-section {
+    margin: 26px 0 18px;
+    padding: 32px 20px;
+    border: 1.5px dashed #6941a5;
+    border-radius: 13px;
+    background: rgba(109, 40, 217, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.upload-section input[type="file"] {
+    max-width: 100%;
+    color: #d5c9e8;
+    background: #21182f;
+    border: 1px solid #49345f;
+    border-radius: 8px;
+    padding: 11px;
+}
+
+.upload-section input[type="file"]::file-selector-button {
+    background: #382451;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 13px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.upload-section input[type="file"]::file-selector-button:hover {
+    background: #513477;
+}
+
+
+/* ==============================
+   RECORDING ICON
+============================== */
+
+.recording-icon {
+    width: 75px;
+    height: 75px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: rgba(124, 58, 237, 0.15);
+    border: 1px solid #6941a5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c4b5fd;
+    font-size: 36px;
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+    background: #6d28d9;
+    color: white;
+    border: none;
+    padding: 12px 21px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+    background: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(109, 40, 217, 0.25);
+}
+
+.recording-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+#clearBtn {
+    background: #352b42;
+    color: #d5c9e8;
+}
+
+#clearBtn:hover:not(:disabled) {
+    background: #49345f;
+}
+
+
+/* ==============================
+   STATUS
+============================== */
+
+#recordingStatus {
+    color: #b9a4d9;
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+
+/* ==============================
+   TRANSCRIPTION OUTPUT
+============================== */
+
+#transcriptionOutput {
+    background: #120e1b;
+    border: 1px solid #35264a;
+    border-radius: 11px;
+    padding: 22px;
+    min-height: 150px;
+    color: #e5dff0;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   HISTORY
+============================== */
+
+#historyList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+    color: #aaa1bb;
+    font-size: 14px;
+}
+
+.history-item {
+    background: #120e1b;
+    border: 1px solid #35264a;
+    border-radius: 11px;
+    padding: 20px;
+    transition: 0.25s ease;
+}
+
+.history-item:hover {
+    border-color: #7651a8;
+    background: #21182f;
+}
+
+.history-item h3 {
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.history-item p {
+    color: #c6bbd6;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.history-item small {
+    color: #a78bfa;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .main-content {
+        padding: 28px 22px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 22px 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .welcome-section {
+        padding: 24px;
+    }
+
+    .recording-card,
+    .transcription-card,
+    .history-card {
+        padding: 22px;
+    }
+
+    .upload-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .upload-section button {
+        width: 100%;
+    }
+
+}
